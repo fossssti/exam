@@ -1,27 +1,28 @@
 import sys
 import argparse
 
-def lower_bound(ar, tar):
-    low, high = 0, len(ar)
+def lower_bound(arr, targets):
+    low, high = 0, len(arr)
     while low < high:
         mid = (low+high)// 2
-        if ar(mid) < tar:
+        if arr(mid) < targets:
             low = mid+1
         else:
             high = mid
     return low
 
-def higher_bound(ar, tar):
-    low, high = 0, len(ar)
+def higher_bound(arr, targets):
+    low, high = 0, len(arr)
     while low < high:
         mid = (low+high)// 2
-        if ar(mid) < tar:
+        if arr(mid) < targets:
             low = mid+1
         else:
             high = mid
     return high
 
 def main():
+    print("aaaaaaaaa")
     parser = argparse.ArgumentParser(prog="main", description="ticket 4", allow_abbrev= False)
     parser.add_argument("--values", type=int, nargs="+", required=True)
     parser.add_argument("--left", type=int, required=True)
@@ -48,6 +49,8 @@ def main():
 
     avg = total/count
     print(start, count, avg)
+
+    
 
 if __name__ == "main":
   sys.exit(main(sys.argv[1:]))
